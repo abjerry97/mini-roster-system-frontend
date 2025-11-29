@@ -53,11 +53,9 @@ export const REMOVE_ASSIGNMENT_MUTATION = `
 `;
 
 export const MARK_UNAVAILABLE_MUTATION = `
-  mutation MarkShiftUnavailable($shiftId: ID!, $reason: String!) {
-    markShiftUnavailable(shiftId: $shiftId, reason: $reason) {
+  mutation createCannotAttend($userId: String!, $assignmentId: String!, $reason: String!) {
+    createCannotAttend(input: { userId: $userId, assignmentId: $assignmentId, reason: $reason }) {
       id
-      status
-      unavailableReason
     }
   }
 `;

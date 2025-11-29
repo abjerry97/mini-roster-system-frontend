@@ -14,7 +14,7 @@ import { FilterBar } from '../components/FilterBar'
 import { ShiftCard } from '../components/ShiftCard'
 import { ShiftDetailPanel } from '../components/ShiftDetailPanel'
 import { AssignUserModal } from '../components/AssignUserModal'
-import { UnavailableModal } from '../components/UnavailableModal' 
+import { UnavailableModal } from '../components/UnavailableModal'
 import { CalendarIcon } from 'lucide-react'
 import { motion } from 'framer-motion'
 
@@ -31,7 +31,7 @@ import { RepeatShiftModal } from '@/components/RepeatShiftModal'
 
 export default function ShiftSchedule() {
   const [currentRole, setCurrentRole] = useState<UserRole>('ADMIN')
-  const [currentUserId] = useState('1')
+  const [currentUserId, setCurrentUserId] = useState('1')
 
   const [selectedDate, setSelectedDate] = useState(new Date())
   const [selectedShift, setSelectedShift] = useState<Shift | null>(null)
@@ -64,7 +64,10 @@ export default function ShiftSchedule() {
         ])
 
         if (Array.isArray(shiftData)) setShifts(shiftData as Shift[])
-        if (Array.isArray(userData)) setUsers(userData)
+        if (Array.isArray(userData)) {
+          setUsers(userData)
+          setCurrentUserId(userData[1]?.id)
+        }
       } catch (err) {
         console.error(err)
         setError('Failed to load data')
@@ -149,7 +152,7 @@ export default function ShiftSchedule() {
 
   const handleMarkUnavailable = async (reason: string) => {
     if (!selectedShift) return
-    await markShiftUnavailable(selectedShift.id, reason)
+    await markShiftUnavailable(currentUserId, selectedShift.assignmentId, reason)
     setIsUnavailableModalOpen(false)
     setSelectedShift(null)
     refreshShifts()

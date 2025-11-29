@@ -15,12 +15,12 @@ type ShiftFromApi = {
   assignedUserId?: string | null;
   unavailableReason?: string | null;
 };
- 
+
 
 async function graphqlRequest<T>(query: string, variables?: Record<string, unknown>): Promise<T> {
   const response = await axios.post(
     `${API_BASE}/graphql`,
-    { query, variables },  
+    { query, variables },
     { headers: { 'Content-Type': 'application/json' } }
   );
 
@@ -35,7 +35,7 @@ async function graphqlRequest<T>(query: string, variables?: Record<string, unkno
 
 export async function fetchShifts(start: string, end: string): Promise<ShiftFromApi[]> {
 
-  console.log(start,end)
+  console.log(start, end)
   const data = await graphqlRequest<{ calendarShifts: ShiftFromApi[] }>(SHIFTS_QUERY, { start, end });
   console.log(data)
   return data.calendarShifts;
@@ -46,18 +46,17 @@ export async function fetchUsers(): Promise<User[]> {
   return data.users;
 }
 
-export async function assignUserToShift(scheduleId: string, userId: string,date:string) {
-  console.log(scheduleId,userId,date)
-  const data = await graphqlRequest<{ assignUserToShift: ShiftFromApi }>(ASSIGN_USER_MUTATION, { scheduleId, userId ,date});
+export async function assignUserToShift(scheduleId: string, userId: string, date: string) {
+  const data = await graphqlRequest<{ assignUserToShift: ShiftFromApi }>(ASSIGN_USER_MUTATION, { scheduleId, userId, date });
   return data.assignUserToShift;
 }
 
 export async function removeAssignmentFromShift(assignmentId: string) {
-  const data = await graphqlRequest<{ removeAssignmentFromShift:boolean }>(REMOVE_ASSIGNMENT_MUTATION, { assignmentId });
+  const data = await graphqlRequest<{ removeAssignmentFromShift: boolean }>(REMOVE_ASSIGNMENT_MUTATION, { assignmentId });
   return data.removeAssignmentFromShift;
 }
 
-export async function markShiftUnavailable(shiftId: string, reason: string) {
-  const data = await graphqlRequest<{ markShiftUnavailable: ShiftFromApi }>(MARK_UNAVAILABLE_MUTATION, { shiftId, reason });
+export async function markShiftUnavailable(userId: string, assignmentId: string, reason: string) {
+  const data = await graphqlRequest<{ markShiftUnavailable: ShiftFromApi }>(MARK_UNAVAILABLE_MUTATION, { userId, assignmentId, reason });
   return data.markShiftUnavailable;
 }

@@ -27,7 +27,7 @@ export function AssignUserModal({
   const [selectedUserId, setSelectedUserId] = useState<string>('')
   const [showRepeatSection, setShowRepeatSection] = useState(false)
   const [selectedDates, setSelectedDates] = useState<Set<string>>(new Set())
-  // Find matching shifts for repetition
+
   const matchingShifts = useMemo(() => {
     return availableShifts.filter(
       (s) =>
